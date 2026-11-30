@@ -1,10 +1,9 @@
-
 # Real-Time Vehicle Detection System
 
 ## Project Overview
-This project detects vehicles in traffic videos using YOLOv8n ONNX and OpenCV.
+The Real-Time Vehicle Detection System is a computer vision project that detects vehicles in traffic videos and through a live webcam.
 
-The ONNX model is executed using ONNX Runtime on CPU. Detected vehicles are highlighted with bounding boxes and class labels.
+It uses a YOLOv8n ONNX model with ONNX Runtime for CPU-based inference. OpenCV is used for video processing and vehicle detection visualization. A Streamlit dashboard displays detection analytics and the processed video.
 
 ## Technologies Used
 - Python
@@ -22,59 +21,96 @@ The ONNX model is executed using ONNX Runtime on CPU. Detected vehicles are high
 
 ## Project Features
 - Traffic video processing
-- ONNX model inference
-- Vehicle detection with bounding boxes
-- Vehicle class labels
+- YOLOv8n ONNX model inference
+- Vehicle detection with bounding boxes and class labels
 - Non-Maximum Suppression (NMS)
 - Detection analytics
 - Streamlit dashboard
 - Processed video output
+- Live webcam vehicle detection
+- Basic centroid-based tracking with approximate tracking IDs
 
 ## Detection Results
+The following results were obtained from the sample traffic video:
+
 - Total Frames Processed: 1268
 - Total Box Detections: 2130
 - Average Detections Per Frame: 1.68
 - Video FPS: 29.97
 - Video Duration: 42.31 seconds
 
-Note: Box detections are detections across video frames. They do not represent unique vehicles.
+**Note:** Box detections are detections across video frames. They do not represent the number of unique vehicles.
 
 ## Project Files
-- app.py - Streamlit dashboard
-- onnx_video.py - ONNX video detection script
-- onnx_test.py - Single-frame ONNX test
-- vehicle_count.py - Experimental vehicle tracking script
-- yolov8n.onnx - ONNX model
-- Original_Traffic.avi - Input traffic video
-- ONNX_Detected_Video.mp4 - Processed detection video
-- ONNX_Detected_Video_H264.mp4 - H.264 processed video
-- requirements.txt - Python dependencies
+- `app.py` - Streamlit dashboard
+- `live_camera.py` - Live webcam vehicle detection and basic tracking
+- `onnx_video.py` - ONNX-based traffic video processing
+- `onnx_test.py` - Single-frame ONNX model test
+- `vehicle_count.py` - Experimental vehicle counting script
+- `yolov8n.onnx` - ONNX model
+- `detection_sample.jpg` - Sample detection image
+- `ONNX_Test_Result.jpg` - ONNX test result image
+- `Dashboard_Screenshot.png` - Dashboard screenshots
+- `requirements.txt` - Python dependencies
 
-## How to Run
+## Installation and Setup
 
-### 1. Install dependencies
+### 1. Clone the repository
+```bash
+git clone https://github.com/MrunmaiWaghmare/Open-Vehicle-Detection-System-Repository.git
+cd Open-Vehicle-Detection-System-Repository
+```
+
+### 2. Create a virtual environment
+```bash
+python -m venv .venv
+```
+
+### 3. Activate the virtual environment
+
+Windows PowerShell:
+```powershell
+.venv\Scripts\Activate.ps1
+```
+
+### 4. Install dependencies
 ```bash
 pip install -r requirements.txt
 ```
 
-### 2. Run vehicle detection
+## How to Run
+
+### 1. Run traffic video detection
+Make sure the input traffic video is available in the project folder with the filename expected by `onnx_video.py`.
+
 ```bash
-python .venv/onnx_video.py
+python onnx_video.py
 ```
 
-### 3. Run dashboard
+### 2. Run the Streamlit dashboard
 ```bash
 python -m streamlit run app.py
 ```
 
+### 3. Run live webcam detection
+```bash
+python live_camera.py
+```
+
+A working webcam is required for live detection.
+
 ## Current Limitations
-- Unique vehicle tracking is not implemented.
-- Live camera detection is not implemented.
-- NVIDIA DeepStream integration is pending.
-- Inference currently uses CPU.
+- Inference currently runs on the CPU using ONNX Runtime.
+- The live tracking implementation uses a basic centroid-based approach. Tracking IDs are approximate and may change.
+- NVIDIA DeepStream integration has not yet been implemented. It requires compatible NVIDIA hardware and software.
+- The sample traffic video is not included in this repository and must be provided separately.
 
 ## Future Improvements
-- Multi-object vehicle tracking
-- Unique vehicle counting
-- Live camera integration
-- NVIDIA DeepStream deployment on compatible hardware
+- More accurate multi-object tracking
+- Improved unique vehicle counting
+- NVIDIA DeepStream integration on compatible hardware
+- GPU-accelerated inference
+- Enhanced dashboard analytics
+
+## Author
+Mrunmai Waghmare
